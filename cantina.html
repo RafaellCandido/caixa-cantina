@@ -11,10 +11,10 @@
     <script>
         /*
           CAIXA DA CANTINA JS
-          Autor(es): Rafael (coloque seu nome completo)
-          Turma: (coloque sua turma)
+          Autor(es): Rafael Candido teixeira da costa
+          Turma: A
 
-          RESPOSTAS DO PASSO 6
+          PASSO 6
           1) Sem o Number() no codigo:
              Apareceu "Código 1 inválido: item ignorado" (e o mesmo para o 2 e
              o 4), e no final "Nenhum item válido. Pedido cancelado.". Isso
@@ -44,13 +44,13 @@
                console.log("Total: " + total);  // o número vira texto na hora
         */
 
-        // ----- Passo 2: perguntas iniciais -----
+        // ----- Passo 2: perguntas iniciais
         let nomeCliente = prompt("Qual o nome do cliente?");
         let qtdItens = Number(prompt("Quantos itens vão ser pedidos?"));
-        let itens = [];   // começa vazio
-        let total = 0;    // acumulador, começa em zero
+        let itens = []; 
+        let total = 0;  
 
-        // ----- Passo 3: laço + cardápio -----
+        // ----- Passo 3: laço + cardápio
         for (let i = 1; i <= qtdItens; i++) {
             let codigo = Number(prompt(`Item ${i}: digite o código\n1 Salgado | 2 Suco | 3 Pão de queijo | 4 Bolo`));
 
@@ -76,7 +76,7 @@
             }
         }
 
-        // ----- Passo 4: desconto e recibo -----
+        // ----- Passo 4: desconto e recibo
         if (itens.length === 0) {
             console.log("Nenhum item válido. Pedido cancelado.");
         } else {
@@ -89,7 +89,6 @@
 
             let totalPagar = total - desconto;
 
-            // toFixed só aqui no final, só pra mostrar
             console.log("===== CANTINA JS =====");
             console.log(`Cliente: ${nomeCliente}`);
             console.log(`Itens (${itens.length}): ${itens.join(", ")}`);
