@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa da Cantina</title>
+</head>
+<body>
+    <h1>Caixa da Cantina</h1>
+    <p>Abra o console (F12) para ver o recibo.</p>
+
+    <script>
+        /*
+          CAIXA DA CANTINA JS
+          Autor(es): Rafael (coloque seu nome completo)
+          Turma: (coloque sua turma)
+
+          RESPOSTAS DO PASSO 6
+          1) Sem o Number() no codigo:
+             Apareceu "Código 1 inválido: item ignorado" (e o mesmo para o 2 e
+             o 4), e no final "Nenhum item válido. Pedido cancelado.". Isso
+             acontece porque o prompt() devolve sempre texto. Então o que eu
+             digitei como 1 chegou como "1". O switch compara sem converter,
+             e o texto "1" não é igual ao número 1, então nenhum case serviu e
+             tudo caiu no default.
+
+          2) Sem o break no case 1:
+             Pedi só o código 1 mas o recibo mostrou 4 itens (Salgado, Suco,
+             Pão de queijo e Bolo) e subtotal de R$ 22.50. Sem o break o
+             programa não sai do switch depois do case 1: ele "escorrega" e
+             executa o case 2, o 3 e o 4 também, só parando no break do 4.
+
+          3) HTML, JavaScript e a camada que falta:
+             O HTML monta o conteúdo da página: o título (h1) e o parágrafo.
+             O JavaScript é o programa: pergunta os dados, faz as contas,
+             decide o desconto e mostra o recibo no console. A camada que
+             falta é o CSS, que cuida do visual (cor, fonte, tamanho,
+             espaçamento). Aqui ele deixaria o título e o texto mais bonitos.
+
+          4) Tipagem dinâmica e tipagem fraca, com exemplos:
+             Dinâmica: a variável não tem tipo fixo, o tipo vem do valor.
+             Então o total pode começar number e virar string depois:
+               let total = 0; total = "zero";   // typeof total agora é "string"
+             Fraca: o JavaScript mistura tipos e converte sozinho, sem dar erro:
+               console.log("Total: " + total);  // o número vira texto na hora
+        */
+
+        // ----- Passo 2: perguntas iniciais -----
+        let nomeCliente = prompt("Qual o nome do cliente?");
+        let qtdItens = Number(prompt("Quantos itens vão ser pedidos?"));
+        let itens = [];   // começa vazio
+        let total = 0;    // acumulador, começa em zero
+
+        // ----- Passo 3: laço + cardápio -----
+        for (let i = 1; i <= qtdItens; i++) {
+            let codigo = Number(prompt(`Item ${i}: digite o código\n1 Salgado | 2 Suco | 3 Pão de queijo | 4 Bolo`));
+
+            switch (codigo) {
+                case 1:
+                    itens.push("Salgado");
+                    total += 6.00;
+                    break;
+                case 2:
+                    itens.push("Suco");
+                    total += 5.00;
+                    break;
+                case 3:
+                    itens.push("Pão de queijo");
+                    total += 4.50;
+                    break;
+                case 4:
+                    itens.push("Bolo");
+                    total += 7.00;
+                    break;
+                default:
+                    console.log(`Código ${codigo} inválido: item ignorado`);
+            }
+        }
+
+        // ----- Passo 4: desconto e recibo -----
+        if (itens.length === 0) {
+            console.log("Nenhum item válido. Pedido cancelado.");
+        } else {
+            let desconto = 0;
+
+            // 20 reais ou mais ganha 10%
+            if (total >= 20) {
+                desconto = total * 0.10;
+            }
+
+            let totalPagar = total - desconto;
+
+            // toFixed só aqui no final, só pra mostrar
+            console.log("===== CANTINA JS =====");
+            console.log(`Cliente: ${nomeCliente}`);
+            console.log(`Itens (${itens.length}): ${itens.join(", ")}`);
+            console.log(`Subtotal: R$ ${total.toFixed(2)}`);
+            console.log(`Desconto: R$ ${desconto.toFixed(2)}`);
+            console.log(`Total a pagar: R$ ${totalPagar.toFixed(2)}`);
+        }
+    </script>
+</body>
+</html>
